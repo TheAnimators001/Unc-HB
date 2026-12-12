@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f2ecdf" />
+  <title>RAFAY.EXE — Uncle Verification</title>
+  <meta name="description" content="A highly unofficial birthday verification system for RafaySuperStart." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f2ecdf;
+      --paper: #fffdf7;
+      --paper-warm: #fff4d8;
+      --ink: #22221f;
+      --muted: #726e64;
+      --red: #d94f36;
+      --red-dark: #b93c2a;
+      --yellow: #f0c65b;
+      --green: #426b52;
+      --line: #d8d0c1;
+      --shadow: 8px 8px 0 #292923;
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      isolation: isolate;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .18;
+      background-image: radial-gradient(#867b68 .65px, transparent .65px);
+      background-size: 8px 8px;
+    }
+    .orb { display: none; }
+
+    .topbar {
+      width: min(100% - 36px, 1080px);
+      margin: 0 auto;
+      padding: 22px 0 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #d5cdbd;
+    }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.045em; font-size:14px; }
+    .brand-mark {
+      width:34px; height:34px; display:grid; place-items:center;
+      border:2px solid var(--ink); border-radius:7px; color:var(--paper);
+      background:var(--red); box-shadow:3px 3px 0 var(--ink); transform:rotate(-4deg);
+      font-family:'Barlow Condensed', sans-serif; font-size:18px; font-weight:800;
+    }
+    .brand small { color:var(--muted); font:500 9px 'IBM Plex Mono', monospace; letter-spacing:.09em; display:block; margin-top:2px; }
+    .live-pill {
+      color:var(--green); border:1px solid #aab9aa; background:#e7eee4;
+      padding:7px 10px; border-radius:5px; font:500 9px 'IBM Plex Mono', monospace;
+      letter-spacing:.08em; white-space:nowrap;
+    }
+    .live-dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:#4f805b; margin:0 7px 1px 0; }
+
+    main { width:100%; flex:1; display:grid; place-items:center; padding:24px 18px 30px; }
+    .shell { width:min(100%, 760px); }
+    .progress-wrap { margin:0 auto 17px; width:min(100%, 620px); padding:0 4px; }
+    .progress-meta {
+      display:flex; justify-content:space-between; align-items:center; margin:0 2px 8px;
+      color:var(--muted); font:500 10px 'IBM Plex Mono', monospace; letter-spacing:.09em; text-transform:uppercase;
+    }
+    .progress-track { height:7px; width:100%; background:#ddd4c4; border:1px solid #c9c0af; border-radius:2px; overflow:hidden; }
+    .progress-fill { height:100%; width:0%; background:var(--red); transition:width .45s ease; }
+
+    .card {
+      position:relative;
+      width:100%;
+      min-height:445px;
+      overflow:hidden;
+      border:2px solid var(--ink);
+      border-radius:13px;
+      background:var(--paper);
+      box-shadow:var(--shadow);
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      padding:clamp(25px, 6vw, 58px);
+      text-align:center;
+    }
+    .card::before {
+      content:'BIRTHDAY DEPT. / FORM 020';
+      position:absolute; top:17px; left:19px; color:#aaa08e;
+      font:500 8px 'IBM Plex Mono', monospace; letter-spacing:.09em;
+    }
+    .card::after {
+      content:''; position:absolute; right:-21px; bottom:-25px; width:95px; height:95px;
+      border:12px solid rgba(217,79,54,.08); border-radius:50%; pointer-events:none;
+    }
+    .content { position:relative; z-index:1; animation:rise .35s ease both; }
+    @keyframes rise { from { opacity:0; transform:translateY(9px); } to { opacity:1; transform:translateY(0); } }
+    .eyebrow {
+      display:inline-flex; gap:8px; align-items:center; color:var(--red-dark);
+      font:600 10px 'IBM Plex Mono', monospace; text-transform:uppercase; letter-spacing:.12em; margin-bottom:19px;
+    }
+    .eyebrow::before, .eyebrow::after { content:''; width:17px; height:2px; background:currentColor; }
+    h1,h2,p { margin-top:0; }
+    h1,h2 {
+      font-family:'Barlow Condensed', Impact, 'Arial Narrow', sans-serif;
+      text-transform:uppercase; font-weight:800;
+    }
+    h1 { font-size:clamp(48px, 9vw, 78px); line-height:.88; letter-spacing:-.025em; margin:0 auto 15px; max-width:650px; }
+    h2 { font-size:clamp(36px, 7vw, 56px); line-height:.92; letter-spacing:-.02em; margin:0 auto 13px; max-width:610px; }
+    .gradient-text { color:var(--red); }
+    .sub { color:var(--muted); font-size:clamp(14px, 2.4vw, 16px); font-weight:500; line-height:1.5; margin:0 auto 25px; max-width:450px; }
+    .tiny { color:var(--muted); font:400 10px 'IBM Plex Mono', monospace; }
+    .question-icon {
+      width:62px; height:62px; margin:0 auto 18px; display:grid; place-items:center;
+      border-radius:50%; font-size:27px; background:var(--yellow); border:2px solid var(--ink);
+      box-shadow:4px 4px 0 var(--ink);
+    }
+
+    .actions { display:flex; justify-content:center; flex-wrap:wrap; gap:11px; margin:24px auto 0; width:100%; max-width:480px; }
+    button { font:700 14px 'DM Sans', sans-serif; cursor:pointer; border:0; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+    .btn {
+      min-height:54px; border-radius:8px; padding:0 22px;
+      transition:transform .12s ease, background .12s ease, box-shadow .12s ease;
+      letter-spacing:.01em;
+    }
+    .btn:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+    .btn-primary {
+      color:#fffdf7; background:var(--red); border:2px solid var(--ink);
+      box-shadow:4px 4px 0 var(--ink); min-width:190px;
+    }
+    .btn-primary:hover { background:var(--red-dark); transform:translate(-1px,-1px); box-shadow:6px 6px 0 var(--ink); }
+    .btn-primary:active { transform:translate(3px,3px); box-shadow:1px 1px 0 var(--ink); }
+    .btn-secondary {
+      color:var(--ink); background:var(--paper); border:2px solid var(--ink); min-width:145px;
+      box-shadow:3px 3px 0 #c9c0af;
+    }
+    .btn-secondary:hover { background:var(--paper-warm); transform:translateY(-2px); }
+    .btn-option {
+      flex:1 1 190px; max-width:235px; min-height:61px; color:var(--ink);
+      background:#f7f2e8; border:2px solid #bdb4a5; border-radius:8px; padding:12px 15px;
+      box-shadow:3px 3px 0 #ded6c8;
+    }
+    .btn-option:hover { background:#fff0c8; border-color:var(--ink); transform:translateY(-2px); box-shadow:4px 5px 0 var(--ink); }
+    .btn-option.selected { border-color:var(--ink); color:#fff; background:var(--green); box-shadow:3px 3px 0 var(--ink); }
+    .btn-option:disabled { cursor:default; }
+    .btn-option .emoji { display:block; font-size:19px; margin-bottom:5px; }
+    .reaction {
+      min-height:30px; color:var(--red-dark); font-size:14px; font-weight:800;
+      margin:19px auto 0; line-height:1.4; opacity:0; transform:translateY(5px); transition:all .2s ease;
+    }
+    .reaction.show { opacity:1; transform:translateY(0); }
+    .next-row { margin-top:13px; min-height:56px; display:flex; justify-content:center; align-items:center; }
+    .next-row .btn { animation:pop .2s ease both; }
+    @keyframes pop { from {opacity:0; transform:scale(.95)} to {opacity:1; transform:scale(1)} }
+    .stage-label { color:var(--red-dark); font:600 10px 'IBM Plex Mono', monospace; text-transform:uppercase; letter-spacing:.12em; margin-bottom:12px; }
+    .stamp {
+      position:absolute; top:23px; right:23px; transform:rotate(7deg);
+      border:2px solid var(--red); color:var(--red); padding:6px 8px;
+      font:600 9px 'IBM Plex Mono', monospace; letter-spacing:.08em; border-radius:3px;
+    }
+    .micro-note { margin-top:23px; color:#8a8377; font:500 9px 'IBM Plex Mono', monospace; letter-spacing:.045em; }
+
+    .loading-box { width:min(100%, 370px); margin:23px auto 0; text-align:left; }
+    .loading-line { display:flex; justify-content:space-between; color:var(--muted); font:600 10px 'IBM Plex Mono', monospace; margin-bottom:9px; letter-spacing:.06em; }
+    .loading-track { width:100%; height:10px; border-radius:2px; overflow:hidden; background:#e6dfd2; border:1px solid #c9c0af; }
+    .loading-progress { height:100%; width:99%; background:var(--yellow); border-right:2px solid var(--ink); }
+    .glitch { animation:glitch .28s linear 2; }
+    @keyframes glitch { 0%{transform:translate(0)} 20%{transform:translate(-3px,1px)} 40%{transform:translate(3px,-1px)} 60%{transform:translate(-2px,-1px)} 80%{transform:translate(2px,1px)} 100%{transform:translate(0)} }
+
+    .celebrate-card { background:#fff5d9; }
+    .party-icon { font-size:58px; margin:0 auto 9px; display:inline-block; animation:bounce 1.4s ease-in-out infinite; }
+    @keyframes bounce { 0%,100%{transform:translateY(0) rotate(-4deg)} 50%{transform:translateY(-9px) rotate(4deg)} }
+    .birthday-title { font-size:clamp(48px, 9vw, 78px); margin-bottom:6px; }
+    .name-title {
+      font-family:'Barlow Condensed', Impact, sans-serif; font-size:clamp(29px, 5.5vw, 44px);
+      color:var(--green); letter-spacing:.005em; margin-bottom:16px; font-weight:800;
+    }
+    .uncle-badge {
+      display:inline-flex; border:2px solid var(--ink); color:var(--ink); background:var(--yellow);
+      padding:9px 13px; border-radius:4px; font:700 10px 'IBM Plex Mono', monospace;
+      letter-spacing:.09em; margin:3px auto 17px; box-shadow:3px 3px 0 var(--ink);
+    }
+    .wish { max-width:470px; margin:0 auto 20px; color:#49483f; font-size:15px; font-weight:500; line-height:1.65; }
+    .cake { position:relative; width:110px; height:72px; margin:15px auto 19px; }
+    .cake-base {
+      position:absolute; bottom:0; left:5px; width:100px; height:43px; border-radius:8px 8px 10px 10px;
+      background:#b96a4b; border:2px solid var(--ink); box-shadow:inset 0 -7px 0 rgba(80,34,24,.16), 3px 4px 0 var(--ink);
+    }
+    .cake-base::before { content:''; position:absolute; top:7px; left:0; width:100%; height:8px; background:#fff0c8; border-bottom:1px solid var(--ink); border-radius:50%; }
+    .candle { position:absolute; left:52px; bottom:42px; width:8px; height:24px; border:1px solid var(--ink); border-radius:2px; background:repeating-linear-gradient(135deg,#fffdf7 0 4px,var(--red) 4px 8px); }
+    .flame { position:absolute; left:49px; bottom:64px; width:14px; height:17px; border-radius:70% 30% 65% 35%; background:#f2a33a; border:1px solid var(--ink); transform:rotate(10deg); transform-origin:bottom; animation:flicker .55s ease-in-out infinite alternate; }
+    @keyframes flicker { to {transform:rotate(-9deg) scale(.86); opacity:.8} }
+    .final-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:22px; }
+    .confetti { position:fixed; top:-14px; width:8px; height:13px; pointer-events:none; z-index:10; animation:fall linear forwards; border-radius:1px; }
+    @keyframes fall { to { transform:translate3d(var(--drift), 110vh, 0) rotate(760deg); opacity:.9; } }
+    .footer { width:min(100% - 36px, 1080px); margin:0 auto; padding:5px 0 19px; text-align:center; color:#888173; font:500 9px 'IBM Plex Mono', monospace; letter-spacing:.09em; text-transform:uppercase; }
+
+    @media (max-width:600px) {
+      .topbar { width:calc(100% - 28px); padding-top:16px; }
+      .brand { font-size:12px; }
+      .live-pill { font-size:8px; padding:7px 8px; }
+      main { padding:18px 13px 23px; align-items:center; }
+      .progress-wrap { margin-bottom:12px; }
+      .card { min-height:min(590px, calc(100svh - 145px)); border-radius:11px; padding:38px 19px 26px; box-shadow:5px 5px 0 var(--ink); }
+      .card::before { top:13px; left:13px; font-size:7px; }
+      .card::after { width:65px; height:65px; border-width:9px; }
+      .eyebrow { margin-bottom:17px; font-size:9px; }
+      .question-icon { width:55px; height:55px; font-size:24px; margin-bottom:16px; }
+      .sub { margin-bottom:19px; }
+      .actions { flex-direction:column; gap:10px; margin-top:20px; }
+      .btn-option { width:100%; max-width:none; flex:auto; min-height:57px; }
+      .btn { width:100%; min-height:55px; }
+      .next-row { width:100%; }
+      .stamp { top:12px; right:12px; font-size:7px; padding:5px 6px; }
+      .micro-note { margin-top:17px; font-size:8px; }
+      .reaction { font-size:13px; margin-top:15px; }
+      .footer { width:calc(100% - 28px); padding-bottom:13px; font-size:8px; }
+      .uncle-badge { font-size:8px; letter-spacing:.055em; }
+      .final-actions { flex-direction:column; }
+    }
+    @media (max-height:700px) and (min-width:601px) {
+      .card { min-height:400px; padding-top:35px; padding-bottom:35px; }
+      main { padding-top:8px; padding-bottom:12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb one"></div><div class="orb two"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">R/</div>
+      <div>RAFAY.EXE <small>UNCLE VERIFICATION SYSTEM</small></div>
+    </div>
+    <div class="live-pill"><span class="live-dot"></span> SYSTEM ONLINE</div>
+  </header>
+
+  <main>
+    <div class="shell">
+      <div class="progress-wrap" id="progressWrap" hidden>
+        <div class="progress-meta"><span id="progressLabel">TEST 01 / 05</span><span id="progressPercent">00%</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <section class="card" id="card" aria-live="polite">
+        <div class="content" id="screen"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="footer">UNOFFICIAL BIRTHDAY SOFTWARE · 100% ROAST · 0% RESPECT</footer>
+
+  <script>
+    const screen = document.getElementById('screen');
+    const card = document.getElementById('card');
+    const progressWrap = document.getElementById('progressWrap');
+    const progressFill = document.getElementById('progressFill');
+    const progressLabel = document.getElementById('progressLabel');
+    const progressPercent = document.getElementById('progressPercent');
+
+    const stages = [
+      {
+        icon: '🪪', tag: 'IDENTITY CHECK', question: 'ARE YOU RAFAY?', sub: 'Please confirm. We found an uncle pretending to be young.',
+        options: [
+          { label: 'YES, obviously', emoji: '😎', roast: 'Identity confirmed. Ego is unusually large.' },
+          { label: 'Who is asking?', emoji: '🕵️', roast: 'Bro thinks he is in a crime documentary.' }
+        ]
+      },
+      {
+        icon: '⭐', tag: 'EGO SCANNER', question: 'ARE YOU THE MAIN CHARACTER?', sub: 'Be honest. The system can detect delusion.',
+        options: [
+          { label: 'I AM HIM', emoji: '👑', roast: 'Main character? You are the loading screen.' },
+          { label: 'The plot is me', emoji: '🎬', roast: 'Even your own story has a skip intro button.' }
+        ]
+      },
+      {
+        icon: '🧠', tag: 'INTELLIGENCE TEST', question: 'SMARTER THAN GOOGLE?', sub: 'This answer will be sent to absolutely nobody important.',
+        options: [
+          { label: 'Easily.', emoji: '🧠', roast: 'Google has blocked your number.' },
+          { label: 'I AM Google.', emoji: '💻', roast: 'Bro is running on trial version intelligence.' }
+        ]
+      },
+      {
+        icon: '🧓', tag: 'AGE VERIFICATION', question: 'STILL 18 AT HEART?', sub: 'Your knees have been asked to comment.',
+        options: [
+          { label: 'Forever young', emoji: '🍼', roast: 'Your back just made a Windows shutdown sound.' },
+          { label: 'Age is just a number', emoji: '📆', roast: 'Correct. Yours starts with a 2. UNC STATUS DETECTED.' }
+        ]
+      },
+      {
+        icon: '🎁', tag: 'GIFT ELIGIBILITY', question: 'DO YOU DESERVE A GIFT?', sub: 'Choose carefully. The birthday committee is toxic.',
+        options: [
+          { label: 'YES. GIVE IT.', emoji: '💅', roast: 'The audacity. Uncle tax has been added.' },
+          { label: 'I deserve TWO.', emoji: '🤑', roast: 'Greed detected. Gift privileges under review.' },
+          { label: 'I am humble.', emoji: '😇', roast: 'A suspicious claim from RafaySuperStart.' }
+        ]
+      }
+    ];
+
+    let stageIndex = -1;
+    let selected = false;
+    let loadingAttempt = 0;
+
+    function setProgress(index) {
+      if (index < 0 || index > 4) {
+        progressWrap.hidden = true;
+        return;
+      }
+      progressWrap.hidden = false;
+      progressLabel.textContent = `TEST 0${index + 1} / 05`;
+      progressPercent.textContent = `${Math.round(((index + 1) / 5) * 100)}%`;
+      progressFill.style.width = `${((index + 1) / 5) * 100}%`;
+    }
+
+    function renderIntro() {
+      stageIndex = -1;
+      setProgress(-1);
+      screen.innerHTML = `
+        <div class="content">
+          <div class="eyebrow">A VERY IMPORTANT BIRTHDAY TEST</div>
+          <div class="question-icon">🎂</div>
+          <h1 class="gradient-text">RAFAY,<br>WE NEED TO TALK.</h1>
+          <p class="sub">Your birthday gift is locked. Complete a tiny identity check to unlock it.</p>
+          <div class="actions"><button class="btn btn-primary" id="startBtn">LET'S GO <span aria-hidden="true">→</span></button></div>
+          <div class="micro-note">ESTIMATED TIME: 20 SECONDS · EMOTIONAL DAMAGE: UNKNOWN</div>
+        </div>`;
+      document.getElementById('startBtn').addEventListener('click', () => renderStage(0));
+    }
+
+    function renderStage(index) {
+      stageIndex = index;
+      selected = false;
+      const s = stages[index];
+      setProgress(index);
+      const options = s.options.map((option, i) => `
+        <button class="btn btn-option" data-choice="${i}">
+          <span class="emoji">${option.emoji}</span>${option.label}
+        </button>`).join('');
+      screen.innerHTML = `
+        <div class="content">
+          <div class="stamp">NOT A SCAM*</div>
+          <div class="stage-label">${s.tag} · 0${index + 1}</div>
+          <div class="question-icon">${s.icon}</div>
+          <h2>${s.question}</h2>
+          <p class="sub">${s.sub}</p>
+          <div class="actions" id="options">${options}</div>
+          <div class="reaction" id="reaction" role="status" aria-live="polite"></div>
+          <div class="next-row" id="nextRow"></div>
+          <div class="micro-note">ANSWER HONESTLY. WE'RE JUDGING EITHER WAY.</div>
+        </div>`;
+      document.querySelectorAll('[data-choice]').forEach(button => {
+        button.addEventListener('click', () => chooseOption(Number(button.dataset.choice), button));
+      });
+    }
+
+    function chooseOption(choiceIndex, button) {
+      if (selected) return;
+      selected = true;
+      const option = stages[stageIndex].options[choiceIndex];
+      document.querySelectorAll('[data-choice]').forEach(b => {
+        b.disabled = true;
+        b.classList.toggle('selected', b === button);
+        b.style.opacity = b === button ? '1' : '.48';
+      });
+      const reaction = document.getElementById('reaction');
+      reaction.textContent = option.roast;
+      reaction.classList.add('show');
+      const nextRow = document.getElementById('nextRow');
+      window.setTimeout(() => {
+        nextRow.innerHTML = `<button class="btn btn-primary" id="nextBtn">${stageIndex === 4 ? 'UNLOCK MY GIFT' : 'NEXT'} <span aria-hidden="true">→</span></button>`;
+        document.getElementById('nextBtn').addEventListener('click', () => {
+          if (stageIndex === 4) renderFakeUpdate();
+          else renderStage(stageIndex + 1);
+        });
+      }, 480);
+    }
+
+    function renderFakeUpdate() {
+      setProgress(4);
+      screen.innerHTML = `
+        <div class="content" id="updateContent">
+          <div class="eyebrow">FINALISING YOUR GIFT</div>
+          <div class="question-icon">📦</div>
+          <h2>PREPARING<br><span class="gradient-text">YOUR SURPRISE.</span></h2>
+          <p class="sub" id="updateLine">Checking birthday eligibility...</p>
+          <div class="loading-box">
+            <div class="loading-line"><span>UNCLE UPDATE</span><span id="loadPercent">99%</span></div>
+            <div class="loading-track"><div class="loading-progress" id="loadBar"></div></div>
+          </div>
+          <div class="next-row" style="margin-top:28px"><button class="btn btn-primary" id="finishBtn">FINISH INSTALLATION</button></div>
+          <div class="micro-note">PLEASE DO NOT TURN OFF YOUR PERSONALITY.</div>
+        </div>`;
+      document.getElementById('finishBtn').addEventListener('click', fakeFail);
+    }
+
+    function fakeFail() {
+      loadingAttempt++;
+      const content = document.getElementById('updateContent');
+      content.classList.remove('glitch');
+      void content.offsetWidth;
+      content.classList.add('glitch');
+      const line = document.getElementById('updateLine');
+      const percent = document.getElementById('loadPercent');
+      const bar = document.getElementById('loadBar');
+      const btn = document.getElementById('finishBtn');
+      if (loadingAttempt === 1) {
+        line.textContent = 'ERROR: TOO MUCH UNCLE ENERGY.';
+        line.style.color = '#b93c2a';
+        percent.textContent = '99.9%';
+        bar.style.width = '99.9%';
+        btn.textContent = 'RETRY (SURELY IT WORKS)';
+      } else {
+        line.textContent = 'Just kidding. You passed. Barely.';
+        line.style.color = '#426b52';
+        percent.textContent = '100%';
+        bar.style.width = '100%';
+        btn.textContent = 'OKAY, SHOW ME';
+        btn.onclick = () => renderBirthday();
+      }
+    }
+
+    function renderBirthday() {
+      setProgress(-1);
+      card.classList.add('celebrate-card');
+      screen.innerHTML = `
+        <div class="content">
+          <div class="eyebrow">VERIFICATION COMPLETE · UNCLE CONFIRMED</div>
+          <div class="party-icon">🥳</div>
+          <h1 class="birthday-title gradient-text">HAPPY<br>BIRTHDAY!</h1>
+          <div class="name-title">RAFAYSUPERSTART</div>
+          <div class="uncle-badge">CERTIFIED UNCLE™ · LEVEL 20+</div>
+          <div class="cake"><div class="flame"></div><div class="candle"></div><div class="cake-base"></div></div>
+          <p class="wish">Jokes aside, wishing you a year full of happiness, success, good health and unforgettable memories. Stay legendary, you old menace. ❤️</p>
+          <div class="final-actions">
+            <button class="btn btn-primary" id="replayBtn">TROLL ME AGAIN ↻</button>
+            <button class="btn btn-secondary" id="wishBtn">COPY BIRTHDAY WISH</button>
+          </div>
+          <div class="micro-note">YOUTH SUBSCRIPTION: EXPIRED · LOVE & RESPECT: UNLIMITED</div>
+        </div>`;
+      launchConfetti();
+      document.getElementById('replayBtn').addEventListener('click', () => {
+        card.classList.remove('celebrate-card');
+        loadingAttempt = 0;
+        renderIntro();
+      });
+      document.getElementById('wishBtn').addEventListener('click', async () => {
+        const wish = 'Happy Birthday, RafaySuperStart! Jokes aside, wishing you a year full of happiness, success, good health and unforgettable memories. Stay legendary, you old menace. ❤️';
+        const btn = document.getElementById('wishBtn');
+        try {
+          await navigator.clipboard.writeText(wish);
+          btn.textContent = 'COPIED ✓';
+        } catch {
+          btn.textContent = 'HAPPY BIRTHDAY, UNCLE ❤️';
+        }
+      });
+    }
+
+    function launchConfetti() {
+      const colors = ['#d94f36', '#f0c65b', '#426b52', '#253d50', '#fffdf7'];
+      for (let i = 0; i < 95; i++) {
+        const piece = document.createElement('i');
+        piece.className = 'confetti';
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.setProperty('--drift', `${(Math.random() - .5) * 230}px`);
+        piece.style.animationDuration = `${3.2 + Math.random() * 3.3}s`;
+        piece.style.animationDelay = `${Math.random() * .9}s`;
+        piece.style.width = `${5 + Math.random() * 6}px`;
+        piece.style.height = `${8 + Math.random() * 9}px`;
+        document.body.appendChild(piece);
+        window.setTimeout(() => piece.remove(), 7500);
+      }
+    }
+
+    renderIntro();
+  </script>
+</body>
+</html>
